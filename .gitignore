@@ -1,0 +1,39 @@
+# Local reference artifacts and scratch archives
+/apks/
+/Internal.md
+/files.zip
+/docs/albo-evaluation.md
+/docs/kladapp-evaluation.md
+/docs/listy-evaluation.md
+/docs/design/design-directions.md
+/docs/design/inspiration/
+*.apk
+*.aab
+*.ipa
+
+# Credentials and local environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Generated output and dependencies
+node_modules/
+.expo/
+.expo-shared/
+ios/Pods/
+.gradle/
+/build/
+/dist/
+/coverage/
+*.log
+*.keystore
+*.jks
+
+# Editor / IDE metadata
+.vscode/
+.idea/
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
