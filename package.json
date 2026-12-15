@@ -1,6 +1,6 @@
 {
   "name": "sahej",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Offline-first personal knowledge library to save links anywhere and organize them with categories, tags, folders, and private notes.",
   "private": true,
   "main": "expo-router/entry",

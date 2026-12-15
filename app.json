@@ -3,7 +3,7 @@
     "name": "Sahej",
     "slug": "sahej",
     "scheme": "sahej",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Offline-first personal knowledge library to save links anywhere and organize them with categories, tags, folders, and private notes.",
     "platforms": [
       "ios",
@@ -21,11 +21,17 @@
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE"
-      ]
+      ],
+      "versionCode": 2,
+      "adaptiveIcon": {
+        "foregroundImage": "./icons/3_android_google_play/index-foreground.png",
+        "backgroundColor": "#2a095d"
+      }
     },
     "web": {
       "bundler": "metro",
-      "output": "single"
+      "output": "single",
+      "favicon": "./icons/4_web_favicon/favicon-32x32.png"
     },
     "plugins": [
       "expo-router",
