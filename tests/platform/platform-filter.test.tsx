@@ -1,0 +1,28 @@
+import { expect, jest, test } from '@jest/globals';
+import { fireEvent } from '@testing-library/react-native';
+import { renderRouter, screen } from 'expo-router/testing-library';
+import TabLayout from '../../app/(tabs)/_layout';
+import HomeScreen from '../../app/(tabs)/index';
+import type { SavedLink } from '../../features/capture/links';
+const spotify: SavedLink = { id:'spotify',url:'https://open.spotify.com/track/test',title:'My song',category:null,tags:[],capturedAt:'' };
+const instagram: SavedLink = { ...spotify,id:'instagram',url:'https://www.instagram.com/p/test',title:'My post' };
+let mockLinks = [spotify,instagram];
+jest.mock('../../features/capture/LibraryProvider',()=>({ useLibrary:()=>({ links:mockLinks,folders:[],notes:[{ id:'note',title:'Private thought',body:'Hidden',createdAt:'' }],previews:{},profile:{displayName:'',username:''},refresh:async()=>{},repository:{ deleteLink:async()=>{mockLinks=[];} } }) }));
+test('ORG: platform filtering intersects search and can be cleared after its last source is deleted',async()=>{
+  mockLinks=[spotify,instagram];
+  await renderRouter({_layout:TabLayout,index:HomeScreen});
+  await fireEvent.press(screen.getByLabelText('Platform Spotify'));
+  expect(screen.getByLabelText('Preview My song')).toBeTruthy();
+  expect(screen.queryByLabelText('Preview My post')).toBeNull();
+  await fireEvent.changeText(screen.getByLabelText('Search saved links'),'Instagram');
+  expect(screen.getByText('No matching saves')).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText('Platform All platforms'));
+  expect(screen.getByLabelText('Preview My post')).toBeTruthy();
+  await fireEvent.changeText(screen.getByLabelText('Search saved links'),'');
+  await fireEvent.press(screen.getByLabelText('Platform Spotify'));
+  await fireEvent.press(screen.getByLabelText('Edit My song'));
+  await fireEvent.press(screen.getByRole('button',{name:'Delete link'}));
+  await fireEvent.press(screen.getByRole('button',{name:'Delete permanently'}));
+  await fireEvent.press(screen.getByLabelText('Platform All platforms'));
+  expect(screen.getByText('Private thought')).toBeTruthy();
+});

@@ -1,355 +1,119 @@
-# Sahej design system: Mineral Index
+# Sahej design system
 
-**Status:** Adopted for the manual-first Android/iOS MVP. This is the current design baseline and can evolve.  
-**Decision:** [Decision 12](decisions.md).
+Status: dark presentation, updated by the user's instructions on 2026-12-12. This supersedes the earlier Mineral Index layout restrictions while preserving the manual-first behavior, installed fonts, consent, and privacy requirements.
 
-## Purpose and precedence
+## Precedence and scope
 
-Mineral Index makes saved links easy to scan, categorize, tag, and revisit. Its character comes from compact domain-first records, cool obsidian surfaces, mineral-green controls, and editorial serif headings.
+The product specification governs behavior; the decisions log governs open scope. Rounded dark surfaces, compact top chrome, and the floating five-tab navigation pill define the layout across Home, Plan, Map, Community, and Profile.
 
-- [Product specification](product-spec.md) governs behavior and acceptance criteria.
-- [Decisions log](decisions.md) governs decided and open scope.
-- This document governs the adopted visual system and shared component rules.
-- This adoption does not approve a dependency, select a backend/sync provider, or implement a feature governed by an open decision.
+The user explicitly requested all five navigation options from the beginning: **Home, Plan, Map, Community, Profile**. The latest request replaces the boilerplate with a basic Plan composer, offline globe, empty Community feed, and a local profile. Their presence does not implement or authorize planning, maps, social behavior, or account features. Private folders and standalone notes are now implemented as local manual-first features; sharing remains separate.
 
-## MVP boundaries
+Web is the current review surface and Android is the active mobile delivery target; iOS / IPA packaging is deferred.
 
-- Capture links only and save locally before organization.
-- Manually assign one category and multiple optional free-form tags.
-- Manual tags are confirmed directly. A saved link can remain unresolved until categorized.
-- Lists can contain items across categories.
-- Notes and memories remain private by default.
-- Parse the domain locally. Use a user-entered title, otherwise the URL/path.
-- Metadata extraction, automatic organization, and AI are later work. No remote thumbnails, favicons, summaries, or locations are needed for the base UI.
-- The approved future uncertain-tag pop-up is not part of manual entry.
-- Receiving a shared link does not imply outbound sharing.
+Plan uses a Home-style Chat/Explore segmented switch. Explore uses colored “Find something new” tiles backed by actual local saved counts and category browsing. Home's menu opens a left drawer with real local identity/counts, functional library destinations, and Settings. The replayable onboarding preview uses the bundled Sahej icon. The Profile lock opens guidelines while account visibility remains undecided; do not imply that a local UI preference grants public access. See `../DEVLOG.md`.
 
-## Visual principles
+## Visual language
 
-- Put the link and its organization ahead of imagery.
-- Use consistent metadata positions instead of decorative category illustrations.
-- Spend serif emphasis on screen headings and personal memories.
-- Use deep accents sparingly, with readable neutral text.
-- Let hairlines express structure without boxing every compact record.
-- Keep navigation and content in separate layout regions.
-- Preserve plain language: Inbox, Lists, Notes, Category, Tags, Unresolved, Private.
-- Use no pastel fills, skeuomorphic icons, floating pill navigation/search stacks, Saves/Library toggles, progress onboarding cards, or photo-masonry primary views.
+- Black/charcoal backgrounds, rounded surfaces, generous negative space, and a clearly selected floating pill segment.
+- Use real saved data or honest empty states. Do not seed fabricated saved records, personal identity, social counts, or trip data for appearance.
+- Save links without fetching imagery, favicons, metadata, locations, or summaries. Locally rendered link icons and domains stand in for remote media previews until fetch-once caching is introduced.
+- This instruction replaces the former prohibition on floating pill navigation and two-column cards.
 
-## Color tokens
+## Tokens
 
-| Token | Exact hex | Usage |
+| Token | Hex | Role |
 | --- | --- | --- |
-| canvas | #080B0C | Screen background |
-| surface | #101719 | Fields, modal sheets, structured cards |
-| border | #293237 | Decorative 1px hairlines |
-| text.primary | #E5E9E8 | Titles, controls, state labels, icons on fills |
-| text.muted | #9BA8AB | Domains, timestamps, supporting text |
-| accent | #163C36 | Selected-control and primary-action fill |
-| state.confirmed | #163C36 | Confirmed badge fill with a check and text |
-| state.unresolved | #3B2B17 | Unresolved badge/triage fill with an open circle and text |
-| state.private | #252B36 | Private label or personal-content fill with a lock and text |
+| canvas | #101010 | Screen and new-page background |
+| surface | #202020 | Cards, fields, and floating navigation |
+| selected | #343434 | Selected pill segment and local icon backing |
+| border | #303030 | Subtle structural boundaries |
+| text.primary | #F5F5F5 | Text and selected icons |
+| text.muted | #A3A3A3 | Supporting labels |
+| accent | #163C36 | Restrained mineral-green accent |
+| unresolved | #D5B582 | Unresolved label, always paired with text |
+| error | #FFB4AB | Plain error text |
 
-These are six foundation tokens and three semantic aliases/fills. Confirmed intentionally reuses the accent.
-
-- Dark accent/state tokens are backgrounds, not small foreground text colors.
-- Use primary text over accent/state fills.
-- Color never carries meaning alone; pair it with text and an icon.
-- Decorative borders do not substitute for visible control selection or keyboard focus.
-- Representative computed contrast: muted text on surface is about 7.4:1; primary text on the listed deep state fills is at least 9.8:1. Validate actual component combinations during implementation.
+Keep shared colors in `lib/theme/tokens.ts`; NativeWind's theme mirrors these values. Selected controls need native selected semantics and a visible indicator. Keyboard focus must remain visible. Meaning cannot depend on color alone.
 
 ## Typography
 
-**Newsreader:** screen headings, section headings, and personal memories.  
-**Public Sans:** link titles, controls, inputs, body text, and metadata.
+Use locally bundled Bitcount Grid Double for page headings only and Bitcount Grid Single for section headings, body text, inputs, controls, cards, metadata, and navigation. Never load it from a remote font service at runtime.
 
-| Role | Size / line height | Weight |
+| Role | Typeface | Size / line height |
 | --- | --- | --- |
-| Screen heading | 32 / 38 | Newsreader 400 |
-| Section heading | 22 / 28 | Newsreader 400 |
-| Link title | 16 / 22 | Public Sans 600 |
-| Body/input | 16 / 24 | Public Sans 400 |
-| Personal memory | 20 / 30 | Newsreader 400 |
-| Metadata/state | 13 / 18 | Public Sans 500 |
+| Screen heading | Bitcount Grid Double 400 | 32 / 38 |
+| Section heading | Bitcount Grid Single 400 | 22 / 28 |
+| Link title | Bitcount Grid Single 600 | 16 / 22 |
+| Body/input | Bitcount Grid Single 400 | 16 / 24 |
+| Button | Bitcount Grid Single 600 | 15 / 21 |
+| Metadata | Bitcount Grid Single 500 | 13 / 18 |
 
-- Use sentence case, left alignment, and natural word spacing.
-- Keep labels and action names in the UI sans.
-- Allow system text scaling and wrapping. Text containers must grow instead of clipping.
-- Load explicit font weights; verify rendering on Android and iOS.
-- Do not use all-caps labels, decorative monospace metadata, or isolated accent-colored words.
+Use sentence case and left alignment. Allow body text to grow and wrap. At narrow widths or larger system text sizes, Home cards become one column. Navigation labels stay compact; accessible labels always expose each full tab name.
 
-## Spacing, geometry, and layout
+## Navigation and layout
 
-| Element | Rule |
-| --- | --- |
-| Screen gutters | 20dp |
-| Spacing scale | 4, 8, 12, 16, 24, 32dp |
-| Fields and structured cards | 8dp corner radius |
-| Sheet top corners | 16dp corner radius |
-| Decorative separators | 1px design rule, consistently mapped to native borders |
-| Touch targets | At least 48dp |
-| Compact records | Content-driven height; divider-separated |
-| Structured cards | Full-width single-column surfaces |
-| Navigation | Full-width reserved region with safe-area accommodation |
+Latest 2026-12-13 revision: notification bells are at the top right on Home, Plan, Map and Community. Remove bells entirely from Profile, Settings and Chats. Home keeps the drawer menu on the top left. Plan may show clearly labelled local sample plans/history for UI review; sample detail and item-preview screens must retain that label and cannot edit synthetic items as saved records.
 
-Use neutral surfaces for categories. A category is a text classification, not a large colored tile.
+- Render the floating pill inset 16dp from the viewport edges, above the safe-area/home indicator, with a maximum width of 450dp.
+- Five equal touch regions, at least 48dp high: Home, Plan, Map, Community, Profile. The active segment has a rounded selected fill, icon, readable label, and selected semantics.
+- Navigation overlays the bottom of the screen; scrolling content reserves at least 240dp on Home (180dp on other pages) so records are reachable above it.
+- Capture uses one modal sheet. Underlying navigation is not interactive while the modal is open. Keep fields and actions reachable with the keyboard open.
+- Use 20dp Home gutters, 26dp card corners, pill-shaped fields/controls, and 32dp sheet corners.
+- Browser preview remains centered at a maximum width of 430px; mobile uses the available viewport.
 
-Selected controls need an explicit indicator and readable label. Keyboard focus needs a clear high-contrast outline, even when decorative separators remain subtle.
+## Home and link records
 
-## Navigation
+2026-12-13: Home filter pills include small local category icons alongside their labels/counts. A shared header places an empty-inbox notification bell on the left of each main page and Settings/Chats; Home keeps its menu at the far left. Settings is now a dedicated stacked route from the drawer. Drawer and Profile use the same local avatar component; do not substitute the app logo for a profile picture or invent a person's photo.
 
-- **Inbox:** saved links and Unresolved triage.
-- **Lists:** cross-category collections.
-- **Notes:** personal notes and memories.
-- Keep the bottom navigation in normal screen layout, outside the scroll region.
-- On detail screens, show a back action in the header.
-- Present capture as one modal sheet; underlying navigation is not interactive.
-- Sheet content, active inputs, and actions remain reachable with the keyboard open.
-- Places and later Planning can join navigation when their scope is decided. Do not show disabled placeholder tabs now.
+Map now uses a full-viewport globe canvas with floating rotation, zoom, reset, and locate controls. Place search sits above the floating navigation pill. The globe remains offline and unresolved saved places remain unpinned.
 
-## Component rules
+Folder cards support long press and a visible menu for renaming, selecting a bundled icon, and confirmed deletion. Deleting a folder removes only the collection and memberships; keep saved links and private notes.
 
-### LinkRecord
+Latest deletion revision: default deletion keeps saved items. The confirmation may expose an unchecked “Also permanently delete the saved items” checkbox. When selected, show link/private-note counts, explain that these records disappear from the library and other folders, and change the final action to Delete folder and saved items. Cancel resets the checkbox. Never perform the optional deletion implicitly.
 
-Show domain, optional user title or URL fallback, category, free-form tags, organization state, and a private-content indicator when applicable.
+The Home menu button is at the top left, preceding the Sahej heading. A deliberate leftward swipe across the main content opens the drawer. Keep category-strip horizontal scrolling separate; taps, vertical scrolls, cancelled gestures and multi-touch do not open it. The accessible menu button remains available without gestures.
 
-- Category is singular; tags are optional and can wrap.
-- Preserve tag labels across every view of the same item.
-- Display Unresolved when no category has been selected.
-- Show the domain without fetching a favicon.
-- A lock indicates attached private personal content; it does not assert that the entire link has a particular sharing policy.
-- Screen-reader label for the lock: “Private personal content attached.”
-- Do not show private memory/note excerpts in Inbox or list records.
+Home contains the Sahej heading with compact 8dp top padding, local record counts, Saved/Folders controls, and counted filters: All, Unresolved, the curated category catalog, legacy categories, and Notes. Folders are a separate collection view. Add link, Search, and Create note sit in a toolbar directly above the floating pill. Category dropdown uses the catalog in `features/capture/categories.ts`.
 
-### UnresolvedBar and manual triage
+Each card shows the domain, manual title or original URL fallback, one category or Unresolved, and confirmed manual tags. Cards provide an arrow-only Open button (with an accessible label), Preview, and Edit actions. Half preview opens a half-height saved-details sheet without loading a page. Instagram uses a locally drawn camera mark and friendly source name; no logo URL or favicon is fetched. A link icon and neutral surface fill stand in for imagery until enrichment is explicitly introduced later.
 
-- Show the count of links without a category and a Review action.
-- Hide the bar when the count is zero.
-- Review opens a link with category selection, optional tag editing, Save details, and Later.
-- A saved category removes that link from triage; tags are not required.
-- Later retains the link and unresolved state.
-- Offline capture alone does not make a link unresolved.
-- No confidence check, automated suggestion, or reminder pop-up is needed for manual triage.
+No private note or memory excerpts appear on Home. Future attached-personal-content indicators must use a lock labeled “Private personal content attached” and must not imply that sharing the parent link shares its personal data.
 
-### CaptureDetailsSheet
+## Capture flow
 
-- Check the applicable capture permission before saving.
-- Persist the raw URL locally first.
-- Only then show “Saved on this device.”
-- Offer optional title, category, tags, and a private note section within one sheet.
-- Save details persists entered organization and personal content.
-- Distinguish raw-link capture success from later edit persistence.
-- Dismissing the sheet must not remove an already saved link.
-- Exact handling of unsaved field edits on dismissal is an interaction detail to settle before implementing that behavior.
-- Keep an explicit Later action; do not require categorization to preserve the link.
+1. Validate one HTTP(S) URL locally. Native receipt accepts raw URL/text payloads only; reject files and images.
+2. Check the independent local-capture consent for manual entry or share receipt. Explain local storage and offer Allow and save / Not now. No broad storage permission prompt is needed for the app-private database.
+3. Save the raw URL first. Only then announce “Saved on this device.”
+4. Show optional title, category, and tags. Manual tags are confirmed directly; confidence popups belong to future automation.
+5. Save details persists organization transactionally. Later keeps the captured source unresolved when no category exists.
+6. If closing with changed fields, show Keep editing / Discard edits within the sheet. Discarding edits never removes the captured source.
+7. Delete link opens a confirmation, with Keep link and Delete permanently. Cancel never mutates data; failure preserves the source and folder/tag associations.
+8. A failed details save says that the link remains saved. A raw-save failure never shows success. Preserve entered values so the user can retry.
 
-### CategoryField and TagEditor
+Offline capture and unresolved organization are independent. Saving a URL never authorizes fetching it, transmitting it, AI processing, or outbound sharing. Local persistence makes no promise about synchronization, backup, or recovery after uninstall/site-data removal.
 
-- CategoryField is a single-select control. Wireframe category names are illustrative, not an approved catalog.
-- TagEditor accepts multiple free-form tags; allow line wrapping.
-- Manually entered tags are confirmed directly.
-- Do not display the deferred uncertain state or its pop-up for manual input.
-- Later automation must preserve manual or user-confirmed tags.
+## Page scaffolds
 
-### ViewSwitcher and SavedTimeline
+- Plan uses a greeting centered above a bottom composer. Read the display name from the local profile and use “there” when unset. Messages are session-only; clearly say no AI plan was generated.
+- Map uses locally bundled land outlines on a dark blue globe with animated rotation, drag, wheel/pinch zoom, bounded plus/minus controls, and Reset. Honor reduced-motion preferences. Locate me requests local foreground location only on demand and displays the last reported fix and accuracy; coordinate data is never stored or shared. Saved-place search lists local place links and labels unresolved positions Location not set. No geocoding, remote tiles, saved pins, or directions are implied.
+- Community uses a quiet tile/feed composition with “No one has posted yet.” There are no fabricated posts or publishing controls.
+- Profile shows identity/avatar, actual local counts, Edit profile, Taste/Posts/Guides/Collections tabs, globe showcase, category tiles, and folder collection cards, labeled honestly as a Local profile rather than exposing social sharing controls.
+- All pages keep 8dp top content padding, the same safe areas, locally bundled font, and floating navigation.
 
-- Compact is the default; Cards and Timeline are available presentations.
-- The switcher sits in the content layout with a clear selected indicator.
-- All three views use the same item identities, membership, permissions, and saved data.
-- Cards are full-width structured records.
-- Timeline groups by date saved, not travel dates.
-- Switching views must not modify a category, tag, list membership, or privacy state.
+## Folders and private notes
 
-### PrivatePersonalSection
+Folders are flat local collections, independent of category. Create a folder, open it, and use Add or remove items to manage saved-link and private-note membership. Capture details always includes folder search, selected memberships, and inline create-and-select. Empty-folder and create-failure states preserve the raw link and pending detail edits. Save details commits membership; creating a folder alone does not commit the link edits. Empty, duplicate, and failed saves use plain errors without losing entered values.
 
-- Separate personal content from link metadata using a labeled section and subtle hairline.
-- Display a lock and Private label.
-- Use Newsreader for memory text and Public Sans for editing controls.
-- Show personal content only in its authorized context.
-- An item/list share does not include personal content without its own explicit authorization.
-- A visual privacy label is not an enforcement mechanism.
+The note composer labels content Private and visible only to you. Note capture has a distinct local scope. Home note cards show title and a lock, without body excerpts; opening the note is an explicit private reading/editing context.
 
-### Buttons, fields, and interaction states
+## Accessibility and verification
 
-| State | Rule |
-| --- | --- |
-| Default | Readable primary label on canvas or surface |
-| Primary action | Accent fill with primary text |
-| Selected | Explicit indicator plus readable label; fill is supplementary |
-| Pressed | Brief surface feedback; preserve label contrast |
-| Focused | Visible high-contrast outline and appropriate semantics |
-| Disabled | Mark disabled semantically and visually; no color-only explanation |
-| Input error | Plain error text associated with the field; preserve entered content |
-| Persistence failure | State exactly what failed; never imply the save succeeded |
+- Minimum 48dp touch targets. Preserve keyboard focus outlines in the browser.
+- Selected tabs and filters expose selected semantics; inputs have explicit accessible labels.
+- Save success and persistence errors use accessible announcements.
+- Modal focus stays within capture and returns appropriately on dismissal.
+- Avoid decorative entrance motion and respect reduced-motion preferences.
+- Validate browser refresh persistence, five-tab routing, narrow widths, text scaling, scroll clearance, and keyboard interaction.
+- Verify Android/iOS share target and offline reopen behavior later on installed native builds; browser review does not establish native support.
 
-Do not use a low-contrast decorative hairline as the only cue that a field or action is interactive.
-
-## Screen patterns
-
-The following are the adopted Mineral Index wireframes. Sample counts, domains, titles, categories, and personal text are illustrative.
-
-### A1: Inbox and Unresolved Triage
-
-```text
-+--------------------------------------+
-| Inbox                     [Add link] |
-| 24 saved links                       |
-|--------------------------------------|
-| [circle] Unresolved 4        [Review] |
-| Choose categories when you're ready. |
-|--------------------------------------|
-| example.org                          |
-| Kyoto reading room            [lock] |
-| Category: Not set                    |
-| Tags: Japan, architecture            |
-| Unresolved       Saved on this device|
-|--------------------------------------|
-| goodreads.com                        |
-| The Book of Tea                      |
-| Book [check]                         |
-| Tags: reading, Japan                 |
-|--------------------------------------|
-|         Scrollable records           |
-|======================================|
-|   Inbox        Lists        Notes    |
-+--------------------------------------+
-```
-
-The unresolved bar is an organization affordance, not onboarding progress. Review opens the manual triage flow described above.
-
-### A2: Quick Link Capture and Private Note Sheet
-
-Shown after capture permission succeeds and the raw URL is saved locally.
-
-```text
-+--------------------------------------+
-|          Dimmed underlying screen    |
-|                                      |
-|+------------------------------------+|
-|| Capture details             [Close]||
-|| Saved on this device               ||
-|| example.org/reading-room           ||
-||                                    ||
-|| Title       [Kyoto reading room   ]||
-|| Category    [Choose one          v]||
-|| Tags        [Japan] [+ Add tag]     ||
-||------------------------------------||
-|| [lock] Private note                ||
-|| [Remember this for a quiet         ||
-||  afternoon with family.          ] ||
-|| Visible only to you                ||
-||                                    ||
-|| [Later]              [Save details]||
-|+------------------------------------+|
-+--------------------------------------+
-```
-
-Use one sheet with an optional private note section. Save details persists organization and entered personal content; it is separate from the already completed raw-link save.
-
-Exact close/dismiss handling for unsaved edits must be specified during interaction design. Dismissing this sheet must not remove the captured link.
-
-### A3: List Detail with View Switcher
-
-```text
-+--------------------------------------+
-| [Back] Lists                         |
-| Japan references                     |
-| 12 links across categories           |
-|                                      |
-| Compact     Cards     Timeline       |
-| _______                              |
-|--------------------------------------|
-| example.org                          |
-| Kyoto reading room            [lock] |
-| Place [check]     Japan, architecture|
-|--------------------------------------|
-| goodreads.com                        |
-| The Book of Tea                      |
-| Book [check]      reading, Japan     |
-|--------------------------------------|
-|              [+ Add saved link]      |
-|======================================|
-|   Inbox        Lists        Notes    |
-+--------------------------------------+
-```
-
-Compact is the default. The view switcher is in the content layout, with an explicit selected indicator. It changes presentation, not the collection.
-
-### A4: Item Detail and Personal Memory
-
-```text
-+--------------------------------------+
-| [Back]                        [Edit] |
-| example.org                          |
-| Kyoto reading room                   |
-|                                      |
-| [Open link]                          |
-|--------------------------------------|
-| Category    Place [check]            |
-| Tags        Japan, architecture      |
-| Lists       Japan references         |
-|--------------------------------------|
-| [lock] Personal memory      Private  |
-|                                      |
-| "A place to return to when           |
-|  we have an unhurried afternoon."    |
-|                                      |
-| [Edit memory]                        |
-|======================================|
-|   Inbox        Lists        Notes    |
-+--------------------------------------+
-```
-
-The memory is a distinct private section, separate from bookmark metadata. Opening the original link is an explicit user action.
-
-## Copy, accessibility, and motion
-
-| Situation | Copy or behavior |
-| --- | --- |
-| Empty Inbox | “Share a link to Sahej to start.” |
-| Pending manual organization | “Unresolved” and “Choose categories when you're ready.” |
-| Local persistence success | “Saved on this device” |
-| Private note | “Visible only to you” |
-| Raw-link save failure | “Couldn't save this link. Try again.” |
-| Later edit failure | Distinguish unsaved edits from the already saved link |
-
-- Announce save and organization changes accessibly.
-- Expose selected tabs, labels, required choices, and disabled states with native accessibility semantics.
-- Keep focus in a presented modal and return it appropriately when the modal closes.
-- Pair state colors with labels and icons.
-- Use brief motion in response to user actions; respect reduced-motion preferences.
-- Do not use decorative entrance animations on each record.
-- “Saved on this device” makes no promise of synchronization or cloud storage.
-
-## Implementation guidance
-
-Use app-owned components and semantic visual tokens so the presentation can change without changing the item model.
-
-- NativeWind is the proposed styling approach already listed in the project instructions.
-- Native View, Text, TextInput, and Pressable cover basic layout and controls.
-- Relevant @rn-primitives packages are candidates for single-select and view-control behavior.
-- @gorhom/bottom-sheet is a candidate for the single capture/triage modal.
-- lucide-react-native is a candidate for flat line icons.
-- @shopify/flash-list is a candidate for larger collections and capture-date grouping.
-
-These remain candidates, not approved installations. Review the selected Expo/React Native versions and the dependency rules before adding them. Keep feature and persistence logic independent of presentation components.
-
-## Design verification checklist
-
-- Domain-first records render without fetched metadata or imagery.
-- A locally saved link remains available while organization is postponed.
-- A category resolves triage without requiring tags.
-- Manual tags are confirmed without a confidence pop-up.
-- Offline status and unresolved organization are independent.
-- Cross-category lists work in all three views.
-- Lock indicators reveal no private text on records.
-- Navigation, list content, keyboard, and modal actions do not overlap.
-- Contrast, text scaling, reading order, touch targets, and reduced motion are checked on Android and iOS.
-- No future AI, planning, map, or outbound-sharing behavior is implied by decorative UI.
-
-## Reassessment
-
-Mineral Index is the chosen baseline, not a permanent restriction.
-
-If the direction changes later, update this document, the decision log, agent instructions, and README together. Revise tokens and component presentation without changing privacy, permission, or organization behavior merely to fit a visual treatment.
-
-The product specification remains a draft where marked; choosing this visual direction does not approve unrelated open product or technical decisions.
+Profile category tiles use the current library records as their only source of counts. Reclassification and deletion change the same tiles immediately; keep no parallel count cache.

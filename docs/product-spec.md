@@ -6,7 +6,11 @@
 
 The first MVP helps people capture information, organize and structure saved links and related content, and recall it later. AI-generated trip planning with friends and family will be added after the base application is complete. Shared chat sessions and simultaneous itinerary editing are not specified. It supports personal notes, memories, and other personalized data while keeping capture, AI processing, and sharing permissions distinct.
 
-The MVP targets Android and iOS using React Native + Expo + TypeScript (strict). Its priority is the base link-organization application; AI trip planning is deferred and is not a first-MVP release gate. Web and Desktop are deferred to post-MVP Phase 2. Mineral Index is the adopted visual direction (decision 12); use [the design system](design-system.md) for its current rules. Other technology choices remain subject to the decisions log. Unresolved product decisions are identified explicitly; they must be resolved before implementing the affected behavior.
+The active MVP targets **Android** (with Web as the current review surface) using React Native + Expo + TypeScript (strict); iOS / IPA packaging is deferred for a separate restart after Android and open-source delivery stabilize. Its priority is the base link-organization application; AI trip planning is deferred and is not a first-MVP release gate. Desktop delivery is deferred to post-MVP Phase 2. The dark UI and five-option floating navigation are the adopted visual direction (decision 12, updated 2026-12-12); use [the design system](design-system.md) for its current rules. Other technology choices remain subject to the decisions log. Unresolved product decisions are identified explicitly; they must be resolved before implementing the affected behavior.
+
+## Initial implementation clarification (2026-12-12)
+
+The user approved SQLite for app data, a floating pill with Home, Plan, Map, Community, and Profile, and initially black/boilerplate content for the four new pages. The follow-up adds a basic session-only Plan chat, offline globe, empty Community feed, and a private local Profile layout. These are presentation scaffolds; AI, online map services, posting, and account/sharing services remain deferred. Web is the current UI and local-capture review surface, and Android is the active native mobile build target (with local APK verification); iOS / IPA packaging and Xcode share-extension configuration are deferred. See the updated design system and decision log.
 
 # Vision and Target Users
 
@@ -36,8 +40,8 @@ The MVP targets Android and iOS using React Native + Expo + TypeScript (strict).
 - Saving and categorizing received shared links.
 - MVP capture accepts links only; image, screenshot, and file uploads are deferred. Personal notes and memories remain in scope.
 - Organization uses one category per classified item and multiple free-form tags. Pending classification may remain unresolved. Lists are separate collections and may span categories.
-- MVP platform coverage: Android and iOS first, using React Native + Expo + TypeScript (strict).
-- Post-MVP Phase 2: Web and Desktop. Their delivery and platform-specific acceptance checks do not block the mobile MVP. The implementation plan will separately number Phase 0 and subsequent mobile feature slices.
+- MVP platform coverage: Android first (plus Web review), using React Native + Expo + TypeScript (strict). iOS / IPA packaging is deferred.
+- Post-MVP Phase 2: iOS / IPA and Desktop. Their delivery and platform-specific acceptance checks do not block the Android MVP. The implementation plan will separately number Phase 0 and subsequent mobile feature slices.
 - Previously stated place behavior: saved places on a map, with directions available from a selected location.
 
 **Deferred until after the base MVP:**
@@ -56,7 +60,7 @@ The MVP targets Android and iOS using React Native + Expo + TypeScript (strict).
 
 - The mobile framework and language are decided: React Native + Expo + TypeScript (strict). Desktop operating systems and implementation, synchronization, AI, authentication, storage, and mapping details remain subject to the decisions log; proposed defaults are not approvals.
 - No additional social behavior is implied by the phrase “Instagram-style.”
-- The adopted visual baseline, screen patterns, and component rules are defined in [the Mineral Index design system](design-system.md). Additional content integrations and a configurable automation builder are not specified.
+- The adopted visual baseline, screen patterns, and component rules are defined in [the current design system](design-system.md). Additional content integrations and a configurable automation builder are not specified.
 
 # Features and User Stories
 
@@ -162,7 +166,7 @@ The following are logical records needed to express the requirements, not a pres
 | --- | --- | --- |
 | User identity | User identifier | Associates ownership and sharing authorization with the correct user. |
 | Saved content | Identifier, owner, original link, category association, tag associations, processing state | MVP capture stores links, including links to articles, places, books, and movies. Image, screenshot, and file uploads are deferred. Preserve the source independently of extraction success. |
-| Category/tag association | Content reference, one category when classified, multiple free-form tags, uncertainty or confirmation state | Category describes the item type; tags provide flexible labels. Pending classification may remain unresolved. Lists group items independently of category. Place, Book, Movie, and Article are examples, not a finalized category catalog. |
+| Category/tag association | Content reference, one category when classified, multiple free-form tags, uncertainty or confirmation state | Category describes the item type; tags provide flexible labels. Pending classification may remain unresolved. Lists group items independently of category. The curated category dropdown is now approved in `features/capture/categories.ts`. Preserve existing custom categories and keep folders independent of category. |
 | List | Identifier, owner, associated content | Groups saved content for personal use or controlled sharing. |
 | Personalized data | Identifier, owner, associated content where applicable, note/memory/other data, sharing boundary | Prevents association with an item from implicitly authorizing disclosure. |
 | Trip plan | Owner, chat requirements, authorized input references, contributing personal record references, generated itinerary, private-by-default visibility | Track the relationship between personal inputs and generated output. Sharing requires explicit authorization for contributing personal data and the intended audience. |
@@ -209,9 +213,9 @@ These are product authorization scopes. Platform-specific permission prompts sho
 
 | Area | Required capability | Selection status |
 | --- | --- | --- |
-| Clients | MVP: Android and iOS. Web and Desktop: post-MVP Phase 2. | React Native + Expo + TypeScript (strict) decided for the mobile MVP; later platform implementation remains unresolved. |
+| Clients | MVP: Android (with Web review). iOS / IPA and Desktop: deferred. | React Native + Expo + TypeScript (strict) decided for the Android MVP; iOS / IPA and Desktop implementation are deferred. |
 | Capture integration | Receive and capture links through supported platform mechanisms; no image, screenshot, or file uploads in the MVP | Links-only scope decided; per-platform integration details remain to be planned. |
-| Local storage | Durable storage of authorized offline captures and unresolved tags | Storage technology unresolved. |
+| Local storage | Durable storage of authorized offline captures and unresolved tags | SQLite via expo-sqlite approved for initial local versions; sync, retention, deletion, backup, and recovery remain unresolved. |
 | Connectivity handling | Manual capture and organization work offline; resume permitted deferred processing once processing is introduced later | Enrichment scheduling and retry mechanisms are deferred; they do not gate the manual-first MVP. |
 | Organization/extraction | First MVP: manual categories and tags. Later: extract metadata and introduce tool-assisted or AI suggestions | Manual-first delivery decided. Future automated suggestions use the approved configurable cutoff of 0.8 and confirmation timing; extraction/tool providers remain open. |
 | AI service | After the base MVP: AI-assisted organization and trip planning, using authorized inputs | All AI integrations are deferred under decision 11; provider, model, execution location, and limits remain unresolved. |
@@ -263,7 +267,7 @@ The first MVP is manual-first. PLAN, automatic enrichment/deferred-processing, a
 | SHARE: Automations | If an automation is defined, its execution is checked against its authorized action, content, personalized data, and audience. Missing authorization prevents the unauthorized disclosure. |
 | SHARE: Optional policy model | Required sharing controls function without adopting Instagram-style policies. Any adopted policy model must explicitly map its rules to enforceable permissions. |
 | MAP: Places and directions | A saved place with a resolved location appears on the map; selecting it provides directions access. Unresolved locations are not represented as confirmed coordinates. |
-| PLATFORM: Coverage | For the MVP, the applicable capture, organization, personal-data, and sharing flows are validated on Android and iOS. Planning validation applies after the base MVP. Web and Desktop validation is deferred to post-MVP Phase 2 and does not block mobile acceptance. |
+| PLATFORM: Coverage | For the MVP, the applicable capture, organization, personal-data, and sharing flows are validated on Android (plus Web review). Planning validation applies after the base MVP. iOS / IPA and Desktop validation are deferred and do not block Android MVP acceptance. |
 
 # Decisions Required Before Implementation
 
@@ -274,7 +278,7 @@ The first MVP is manual-first. PLAN, automatic enrichment/deferred-processing, a
 | Whether sharing automations are included, and their exact rules | Determines conditional scope without implying an automation platform. |
 | Storage location, synchronization, retention, and deletion rules | Determines offline durability, shared-data consistency, and privacy behavior. |
 | AI, authentication, storage, and mapping providers | Resolve only the services included in the first MVP before their implementation. Metadata extraction, tool integrations, and all AI are deferred; their provider decisions do not block manual organization. |
-| Desktop operating systems and platform-specific limitations (post-MVP Phase 2) | Defines the later platform delivery and verification matrix; does not block the Android/iOS MVP. |
+| Desktop operating systems and platform-specific limitations (post-MVP Phase 2) | Defines the later platform delivery and verification matrix; does not block the Android MVP. |
 
 # Requirements Verification
 
@@ -282,5 +286,75 @@ The first MVP is manual-first. PLAN, automatic enrichment/deferred-processing, a
 - Explicit sharing boundaries and personalized-data exclusions are required.
 - Instagram-style policies remain optional; automations remain conditional on defined rules.
 - The uncertain-tag workflow explicitly includes a pop-up, confirmation, manual correction, and deferral without losing the saved item.
-- The Android/iOS MVP stack is explicitly decided as React Native + Expo + TypeScript (strict). Mineral Index is the adopted visual baseline; other proposed technology choices remain unapproved unless explicitly decided.
+- The Android MVP stack (with Web review) is explicitly decided as React Native + Expo + TypeScript (strict); iOS / IPA packaging is deferred. The dark UI and floating five-tab shell are approved; other proposed technology choices remain unapproved unless explicitly decided.
 - This draft is ready for product and design review. Implementation of affected areas depends on resolving the decisions above; the document does not claim those decisions have already been made.
+
+# Library follow-up acceptance (2026-12-12)
+
+- ORG: Category is a searchable single-select dropdown populated from the curated Content/Places catalog (`features/capture/categories.ts`). Existing custom categories remain selectable. Comma-separated manual tags are trimmed, lowercased, deduplicated, and confirmed. Existing case variants migrate without losing source records or associations.
+- CAP: The user can explicitly confirm deleting an accidentally saved local link. Cancellation does nothing; write failures roll back. Remove its link/tag/folder associations while preserving unrelated captures, folders, standalone notes, and consent records.
+- LIST: Users can create named private folders, select saved links/notes for membership, and reopen those collections across categories. Reject blank and duplicate names and unavailable items without partially updating membership.
+- PERSONAL: Create a private note from the Home toolbar, checking its independent local-capture scope. Notes persist across refresh, remain local, and are never supplied to chat or sharing automatically.
+- PLATFORM/UI: Saved and Folders are Home's two top tabs. All, Unresolved, each category, and Notes show counts as filters. The Add link, Search, and Create note toolbar sits immediately above the floating five-option navigation pill. Reduce top content spacing and use locally bundled Bitcount Grid Double for page headings and Bitcount Grid Single elsewhere.
+- PLATFORM/UI: Each link card has explicit Open, Edit, and half-height saved-details preview actions. Rendering, capture, and preview never fetch its destination. Instagram displays its friendly name and a small locally drawn mark.
+- PLAN/UI: Greet the local display name with “hey {user_name}, so what are we planning for today?” Use “there” until a name is set. The composer holds only session UI messages and states that no plan is generated because AI is not connected.
+- MAP/UI: Render a locally bundled globe with smooth rotation/zoom and explicit foreground Locate me. No remote tiles, saved-place pins, or directions are selected; provider and venue-resolution decisions remain open.
+- SHARE/UI: Community uses an empty tile/feed layout with “No one has posted yet”; do not invent posts or perform sharing.
+- PERSONAL/UI: Profile includes local editable identity, real saved/folder/note counts, Taste/Posts/Guides/Collections views, and a local category showcase. It does not select an auth provider, expose follower statistics, or publish personal data.
+
+# Map controls and folder-editor follow-up (2026-12-12)
+
+Latest 2026-12-13 clarification:
+- PLATFORM/UI: notification controls move to the top right on Home/Plan/Map/Community and are absent on Profile, Settings and Chats.
+- MAP: use spherical horizon clipping and correct polygon winding so hidden coastlines cannot fill visible ocean. Test known Pacific/Atlantic/Indian Ocean water, Arctic water, dateline views, and representative land; preserve offline rendering and GPS behavior. `d3-geo` is a small geometry utility, not an online map provider.
+- LIST: folder-only deletion remains the default. An unchecked option explicitly includes linked saved links/private notes, with counts and warning that they disappear from other folders too. Delete included records and all their memberships/tag associations atomically. On failure, restore the folder, sources and memberships; preserve unrelated content and consent. Cancel never deletes and resets the option.
+- PLAN/UI: labelled local samples are approved: two upcoming sample tiles, sample history, sample past plan, and detail/readonly item-preview flows. Dates are relative to the current local day. Do not seed SQLite, imply AI generation, send personal data, or allow editing sample records as saved items. Hide samples returns to the honest empty-data view. Real chat remains session-only.
+- CAP: fetched rich previews are explicitly deferred while base/UI work proceeds. Future provider requests should occur on initial fetch or explicit refresh as governed by permission/cache policy, not every app open.
+
+2026-12-13 follow-up acceptance:
+- PLATFORM/UI: dedicated Settings route opens from the drawer and returns to the app; notification bells open an honest empty inbox on all five main pages and the new Settings/Chats pages. No OS notification permission or delivery service is implied.
+- ORG/UI: Home filter labels/counts gain small bundled category icons. Drawer and Profile share the local avatar representation above/beside identity; no photo upload or third-party photo fetching is added.
+- LIST: long press or visible menu opens folder editing. Trim/validate names, reject duplicates case-insensitively, persist a selected bundled icon, and confirm deletion. Delete only folder/memberships transactionally; preserve links, notes, other collections, and consent. Failures roll back; cancellation never deletes. SQLite version 3 adds default folder icons while preserving version-1/2 data.
+- MAP/UI: full-page local globe with floating controls and saved-place search immediately above the navigation pill. Existing foreground permission and unresolved-location rules remain unchanged.
+- PLAN/UI: Coming up supports the two nearest upcoming/ongoing supplied plans with live device time and local date formatting. Selecting a supplied plan opens dates/location/spot/activity counts and item details using Home's LinkPreview. No live plan source exists yet, so show an empty state. View chat history opens History/Past Plans sections; durable history/manual-plan storage and actual plan creation remain pending clarification, and no AI plan or synthetic history is shown.
+- CAP/integration: actual thumbnail previews remain pending vendor/backend configuration and independent online-processing consent. See `../DEVLOG.md`; do not call the unchanged saved-details cards working web previews.
+
+PLATFORM/UI review follow-up: retain the normal port-8081 entry and support a simultaneous port-8082 server with a full-screen `/onboarding` entry. Finishing/exiting returns to that instance's Home, and replay never clears data. Browser databases stay separate by origin. The Home menu button sits at the top left; a leftward main-content swipe opens the drawer without stealing category-strip scrolling or opening for taps/vertical/cancelled/multi-touch gestures.
+
+Related UI follow-up: Plan now has Chat/Explore with session chat preservation and local category browsing/counts. Home has a dismissible left drawer with real identity/counts and library navigation. Settings includes a replayable onboarding preview using the bundled logo, name/app/optional-age questions, and a clearly labelled Google preview. Answers are discarded; no account is created. Invalid age input blocks Continue while Skip remains available. The Profile lock opens proposed privacy guidelines, with no enabled publication or visibility switch pending decisions 6 and 9. Production first-run gating, age purpose/eligibility/retention, and connected authentication are pending. See `../DEVLOG.md`.
+
+- LIST: Every link editor supports searching existing folders by name and creating/selecting a new folder inline. Folder creation is separately persisted; Save details commits memberships. Failed creation or detail writes retain the source and entered values.
+- ORG: Profile tiles/counts update from current saved links after capture, reclassification, and deletion, including all place categories in the world summary.
+- PLATFORM/UI: Use Double only for page headings and Single for other text. Open is an arrow-only action with an accessible label and at least 48dp hit target.
+- MAP: Smooth local globe rotation supports drag and animated buttons; bounded zoom supports wheel/pinch and buttons, with Reset and reduced-motion handling.
+- MAP: Locate me requests independent local device-location capture consent, then foreground platform permission. Obtain one fresh fix, center/mark it with reported accuracy, retain it only for the Map screen lifetime, and send it nowhere through application services. Denial, timeout, unavailable service, invalid fixes, and unmount must never fabricate or retain a successful marker. Capturing links remains available regardless of location denial.
+- MAP: Saved-place search lists local place-classified links by title/URL/category/tags/folder. Raw URLs do not resolve venues and current GPS never supplies a saved venue's coordinates. Existing unresolved records remain unpinned. Provider choice, a confirmed saved-place coordinate model, geocoding, worldwide search, and directions remain separate open decisions.
+- CAP: Rich previews remain a proposal. Any future destination metadata/image processing must separately check online-processing permission, remain independent from raw capture, preserve offline fallback, and respect source-specific display/cache boundaries. No fetch is added by this UI request.
+
+# Google auth/private-backend and preview follow-up (2026-12-13)
+
+- PLATFORM/Auth: optional Google sign-in through Supabase with PKCE, exact callback validation, explicit cancellation/failure and local sign-out. Missing/invalid project configuration must not block SQLite capture. Authentication does not grant processing, AI, sharing or automatic cloud upload.
+- Backend: private owner-scoped schema mirrors persisted library entities; anonymous and cross-user reads/writes fail, including cross-owner associations. Apply schema through migrations only after selecting the intended project. Existing local-owner/account mapping and sync remain undecided; no automatic transfer occurs.
+- CAP/Previews: raw URL persists first. A separate explicit online-processing action may fetch eligible title/description/raster thumbnail via the authenticated preview service and cache them in SQLite v4. Cached rendering is offline, manual details are preserved, failures retain the source, and deleting a source removes its cache. No AI/autotagging occurs. Unsupported hosts retain honest local platform artwork.
+- ORG: detect source platform from URL hosts offline, including Spotify and known short domains. Home filters by platform in combination with categories/search; spoofed lookalike hosts are not classified as the real platform.
+- PLAN/UI: two compact coloured upcoming cards sit side by side with local globe art; keep greeting visible first. Samples remain clearly labelled with no persistent plan or AI claim.
+- SHARE/Future: community reviews, ratings and photos are a proposal for later. Publishing must be explicit and separated from private saves/notes; define audiences, media scope and moderation before implementation.
+
+# Responsive device tools acceptance (2026-12-13)
+
+- PLATFORM/UI: filters must not overlap Home Saved/Folders. Grid widths adapt to viewport, safe area and text scale; portrait/landscape forms remain scrollable and navigation/search/map controls reachable. Outside taps follow the same back action, busy guard and discard protections as explicit dismissal.
+- PERSONAL/UI: private-note cards preview a local excerpt with matching card structure. Link fallback artwork uses the category icon; cached website images retain precedence.
+- RECEIVE: Android registration advertises the link-only `text/plain` receiver under Sahej (Xcode / iOS Share Extension hooks are removed while IPA development is deferred). Each cold/warm delivery opens a fresh capture form with the raw shared URL prefilled; no destination resolution occurs. Require local capture consent, preserve a committed raw source before organization, and reject unsupported payloads without saving. Verify installed-device behavior separately from configuration/tests.
+- PERSONAL: Settings exports only saved links/category/tags/folder organization as JSON, CSV, bookmarks or portable SQLite. Cancellation and failures preserve app data and never claim export success. Never include notes, profile/avatars, account/session data or consent. This is not full backup/restore or cloud sync.
+- PERSONAL: Settings may select a local profile image, crop/resize to a bounded JPEG, persist in SQLite v5 and update Profile/Settings/drawer/navigation consistently. Cancellation/denial/failure preserves the existing picture. No image is fetched remotely or uploaded. General image capture and social media publication remain deferred.
+
+# Plan chat and duplicate capture acceptance (2026-12-13)
+
+- PLAN/UI: Upcoming tiles precede the greeting before chat starts. Base chat has no sample/AI warning; each sample detail pop-up explicitly states it is not a saved/AI-generated plan. After the first message, hide the tiles/greeting and show Upcoming plans and New chat actions. Upcoming page/back retains the current in-memory messages; New chat clears messages/draft and restores greeting/tiles. Chats remain session-only.
+- CAP/RECEIVE: Alert Already saved for a duplicate shared URL before capture when possible and at transactional save time for every capture source. Prevent another insert, preserve the existing organization and offer existing details/different-link/cancel paths. Permission denial still blocks capture. Normalize URL syntax without discarding path case, query/fragment or protocol differences; never fetch destinations for comparison.
+
+# Social, local avatars and Android test build acceptance (2026-12-13)
+
+- PLATFORM/UI: shorter floating pill; Social replaces Community labels. Normal device widths show paired tiles sized to the available content width; narrow card controls retain reachable 48dp targets. Very narrow/larger-text accessibility layouts may stack.
+- PERSONAL/UI: Settings offers Upload profile picture and Export data with standard button styling. Edit profile includes a clickable current picture, upload/explicit removal and Select Avatar (emoji + background colour). Selection stays local and is consistent in all avatar placements; cancellation/failure preserves the prior representation and unsaved profile-name input. SQLite v6 upgrades retain photos and unrelated data.
+- PLATFORM/Android: generate a standalone sideloadable test APK using installed JDK/Android CLI tools, preserving existing source/test instances. Include JS/assets and record artifact identity; do not include personal data, .env secrets or production signing keys. Packaging verification and physical-device acceptance are separate.

@@ -1,0 +1,43 @@
+import { PGlite } from '@electric-sql/pglite';
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+
+const db = new PGlite();
+try {
+  await db.exec(`create schema auth; create role anon; create role authenticated; grant usage on schema public,auth to anon,authenticated;
+    create table auth.users(id uuid primary key);
+    create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
+    grant execute on function auth.uid() to anon,authenticated;`);
+  await db.exec(await readFile(new URL('../supabase/migrations/202612130001_private_library.sql', import.meta.url), 'utf8'));
+  const a = '00000000-0000-0000-0000-000000000001', b = '00000000-0000-0000-0000-000000000002';
+  await db.query('insert into auth.users values ($1),($2)', [a,b]);
+  await db.exec(`set role authenticated; select set_config('request.jwt.claim.sub','${a}',false);`);
+  await db.query("insert into public.links(owner_id,id,url) values ($1,'a','https://open.spotify.com/track/example')", [a]);
+  await db.query("insert into public.notes(owner_id,id,title,body) values ($1,'note','Private','Never public')", [a]);
+  await db.query("insert into public.folders(owner_id,id,name) values ($1,'folder','Private folder')", [a]);
+  await db.exec(`select set_config('request.jwt.claim.sub','${b}',false);`);
+  assert.equal((await db.query('select * from public.links')).rows.length, 0, 'SHARE: user B cannot read user A links');
+  assert.equal((await db.query('select * from public.notes')).rows.length, 0, 'PERSONAL: user B cannot read private notes');
+  await assert.rejects(db.query("insert into public.notes(owner_id,title) values ($1,'Forbidden')", [a]), /row-level security/);
+  await db.query("insert into public.folders(owner_id,id,name) values ($1,'folder','B folder')", [b]);
+  await assert.rejects(db.query("insert into public.folder_links(owner_id,folder_id,link_id) values ($1,'folder','a')", [b]), /foreign key/);
+  assert.equal((await db.query("delete from public.links where id='a' returning id")).rows.length, 0, 'SHARE: cross-user delete blocked');
+  await db.exec(`select set_config('request.jwt.claim.sub','${a}',false);`);
+  assert.equal((await db.query('select platform from public.links')).rows[0].platform, 'spotify');
+  assert.equal((await db.query("select public.link_platform('https://spotify.com.evil.example/track/x') as platform")).rows[0].platform,'web');
+  await db.query("insert into public.permissions(owner_id,operation,scope,grant_state) values ($1,'online-processing','link-previews','granted')",[a]);
+  await db.exec("update public.permissions set grant_state='denied'");
+  assert.equal((await db.query('select grant_state from public.permissions')).rows[0].grant_state,'denied');
+  await assert.rejects(db.query("insert into public.tags(owner_id,name) values ($1,'UPPERCASE')", [a]), /check constraint/);
+  await db.query("insert into public.folder_links values ($1,'folder','a')", [a]);
+  await db.query("insert into public.folder_notes values ($1,'folder','note')", [a]);
+  await db.exec("delete from public.folders where id='folder'");
+  assert.equal((await db.query('select * from public.links')).rows.length, 1, 'LIST: folder delete preserves source');
+  assert.equal((await db.query('select * from public.notes')).rows.length, 1, 'PERSONAL: folder delete preserves notes');
+  await db.exec('reset role; set role anon;');
+  await assert.rejects(db.query('select * from public.notes'), /permission denied/);
+  await db.exec('reset role');
+  const policies = await db.query("select count(*)::int as count from pg_policies where schemaname='public'");
+  assert.equal(policies.rows[0].count, 11);
+  console.log('PASS: private-library migration, 11 RLS policies, cross-user denial, owner-safe FKs, folder preservation, platform and lowercase constraints.');
+} finally { await db.close(); }

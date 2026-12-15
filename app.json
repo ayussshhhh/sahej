@@ -1,0 +1,77 @@
+{
+  "expo": {
+    "name": "Sahej",
+    "slug": "sahej",
+    "scheme": "sahej",
+    "version": "0.1.0",
+    "description": "Offline-first personal knowledge library to save links anywhere and organize them with categories, tags, folders, and private notes.",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "com.sahej.app",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.sahej.app",
+      "softwareKeyboardLayoutMode": "resize",
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-status-bar",
+      "expo-asset",
+      "expo-sqlite",
+      "./plugins/with-link-share",
+      [
+        "expo-sharing",
+        {
+          "android": {
+            "enabled": true,
+            "singleShareMimeTypes": [
+              "text/plain"
+            ],
+            "multipleShareMimeTypes": []
+          }
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Sahej to center the globe on your location when you tap Locate me.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false,
+          "locationFullAccuracyPermission": false,
+          "motionUsagePermission": false,
+          "isIosBackgroundLocationEnabled": false,
+          "isAndroidBackgroundLocationEnabled": false,
+          "isAndroidForegroundServiceEnabled": false,
+          "isAndroidMotionActivityEnabled": false
+        }
+      ],
+      "expo-web-browser",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose a photo for your local Sahej profile picture.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "orientation": "default",
+    "icon": "./icons/1_master_stores/sahej-icon-1024x1024-fullbleed.png"
+  }
+}

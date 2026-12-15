@@ -1,12 +1,15 @@
-# Local reference artifacts and scratch archives
+# Local reference artifacts, AI workflow scratch, and archives
 /apks/
 /Internal.md
 /files.zip
-/docs/albo-evaluation.md
-/docs/kladapp-evaluation.md
-/docs/listy-evaluation.md
-/docs/design/design-directions.md
-/docs/design/inspiration/
+/docs/*-evaluation.md
+/docs/design/
+/docs/superpowers/
+/docs/testing-handoff-*.md
+/docs/consolidation-review-*.md
+/docs/*-proposal*.md
+/docs/device-tools-testing.md
+/docs/samsung-ui-audit-*.md
 *.apk
 *.aab
 *.ipa
@@ -27,6 +30,14 @@ ios/Pods/
 /dist/
 /coverage/
 *.log
+*.tsbuildinfo
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
 *.keystore
 *.jks
 
