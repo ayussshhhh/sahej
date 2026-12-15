@@ -1,3 +1,4 @@
+import { readCloudLibrary } from './cloudLibrary';
 import { extractLink, normalizeTags, type CaptureSource, type GrantState, type LinkDetails, type PermissionOperation, type PermissionScope, type SavedLink } from '../../features/capture/links';
 import { previewRepository } from './previews';
 import { folderRepository, setLinkFolders } from './folders';
@@ -53,6 +54,12 @@ export function createRepository(db: SqlDatabase) {
     return { ...existing, tags: tags.map(tag => tag.name) };
   }
   return {
+    cloudLibrary: (account: string) => serial(async () => {
+      await db.runAsync('INSERT OR IGNORE INTO cloud_library_owner(id, account_id) VALUES (1, ?)', account);
+      const binding = await db.getFirstAsync<{account_id: string}>('SELECT account_id FROM cloud_library_owner WHERE id = 1');
+      if (binding?.account_id !== account) throw new Error('This library belongs to another account.');
+      return readCloudLibrary(db);
+    }),
     ...folderRepository(db, serial),
     ...personalRepository(db, serial),
     ...previewRepository(db, serial),

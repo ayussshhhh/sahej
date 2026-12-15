@@ -1,3 +1,4 @@
+import { OnboardingPreview } from "../../features/onboarding/OnboardingPreview";
 import { expect, jest, test } from '@jest/globals';
 import { renderRouter, screen } from 'expo-router/testing-library';
 import { Stack } from 'expo-router';
@@ -49,13 +50,12 @@ test('PERSONAL: drawer onboarding preview validates age and never claims to crea
   expect(screen.getByRole('button', { name: 'Continue', disabled: true })).toBeTruthy();
   await fireEvent.changeText(screen.getByLabelText('Your name'), 'Ayush');
   await fireEvent.press(screen.getByRole('button', { name: 'Continue' }));
-  await fireEvent.press(screen.getByRole('radio', { name: 'Instagram' }));
+  await fireEvent.press(screen.getByRole('checkbox', { name: 'Instagram' }));
   await fireEvent.press(screen.getByRole('button', { name: 'Continue' }));
   await fireEvent.changeText(screen.getByLabelText('Your age'), 'abc');
   expect(screen.getByRole('button', { name: 'Continue', disabled: true })).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: 'Skip age' }));
-  await fireEvent.press(screen.getByRole('button', { name: 'Preview Google sign-in' }));
-  expect(screen.getByText(/No account has been created/)).toBeTruthy();
+  expect(screen.getByText(/This preview does not create an account/)).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: 'Continue without an account' }));
   expect(screen.getByText(/Welcome, Ayush/)).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: 'Finish preview' }));
@@ -122,4 +122,20 @@ test('PLATFORM: full-screen onboarding entry exits into Home without changing th
   await fireEvent.press(screen.getByRole('button', { name: 'Exit preview' }));
   expect(screen.getByRole('header', { name: 'Sahej' })).toBeTruthy();
   expect(screen.queryByText('Welcome to Sahej')).toBeNull();
+});
+
+test('PLATFORM: first-run setup requires an explicit mode and supports multiple app preferences', async () => {
+  const finish = jest.fn(async (_mode: string, _name: string, _apps: string[]) => {});
+  await renderRouter({ index: () => <OnboardingPreview onClose={() => {}} fullScreen onFinish={finish} /> });
+  expect(screen.queryByRole('button', { name: 'Exit preview' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Log in with email', disabled: true })).toBeTruthy();
+  await fireEvent.press(screen.getByRole('button', { name: 'Set up locally' }));
+  await fireEvent.changeText(screen.getByLabelText('Your name'), 'Ayush');
+  await fireEvent.press(screen.getByRole('button', { name: 'Continue' }));
+  for (const name of ['Instagram', 'YouTube']) await fireEvent.press(screen.getByRole('checkbox', { name }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Continue' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Skip age' }));
+  expect(finish).not.toHaveBeenCalled();
+  await fireEvent.press(screen.getByRole('button', { name: 'Open Sahej' }));
+  expect(finish).toHaveBeenCalledWith('local', 'Ayush', ['Instagram', 'YouTube']);
 });

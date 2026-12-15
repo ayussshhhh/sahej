@@ -25,7 +25,7 @@ Most useful things we find online end up scattered across half a dozen apps. Sor
 - **Five-tab dark UI (`Home`, `Plan`, `Map`, `Social`, `Profile`):** Responsive adaptive grid, compact floating navigation pill, `Bitcount Grid Double` / `Bitcount Grid Single` typography, left navigation drawer, `/settings`, and a replayable `/onboarding` UI preview.
 - **Local profile media & link-only exports:** Upload/crop a local profile picture or pick an emoji/background avatar stored only on-device; export links and organization as JSON, CSV, HTML bookmarks, or a sanitized link-only SQLite database (notes, avatars, consent, and tokens excluded).
 - **Offline globe (`Map`):** Locally bundled Natural Earth outlines rendered with `d3-geo` spherical clipping, drag/zoom/reset controls, optional one-shot foreground **Locate me** (`expo-location`, held in memory only), and local saved-place search.
-- **Prepared backend & optional previews:** Supabase Google PKCE auth client, owner-scoped PostgreSQL RLS migration (`supabase/migrations/`), and a consent-gated `link-preview` Edge Function (oEmbed for Spotify/YouTube/Vimeo/SoundCloud + Open Graph for allowlisted hosts) cached locally in SQLite v4. Live Supabase deployment, cloud sync, and AI planning remain next steps ([docs/decisions.md](docs/decisions.md)).
+- **Prepared backend & optional previews:** Supabase email/password auth client, owner-scoped PostgreSQL RLS migration (`supabase/migrations/`), and a consent-gated `link-preview` Edge Function (oEmbed for Spotify/YouTube/Vimeo/SoundCloud + Open Graph for allowlisted hosts) cached locally in SQLite v4. Live Supabase deployment, cloud sync, and AI planning remain next steps ([docs/decisions.md](docs/decisions.md)).
 
 ---
 
@@ -87,5 +87,5 @@ npm run types:backend
 - [docs/decisions.md](docs/decisions.md) — Architectural decisions and open scope items
 - [docs/design-system.md](docs/design-system.md) — Dark UI tokens, typography, and component rules
 - [docs/android-apk-build.md](docs/android-apk-build.md) — Standalone local Android test APK build guide
-- [supabase/README.md](supabase/README.md) — Supabase setup, Google OAuth callbacks, migrations, and Edge Function notes
+- [supabase/README.md](supabase/README.md) — Supabase setup, email login, migrations, and Edge Function notes
 - [AGENTS.md](AGENTS.md) & [CLAUDE.md](CLAUDE.md) — Repository guardrails and coding conventions

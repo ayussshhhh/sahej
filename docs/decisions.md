@@ -6,6 +6,8 @@ Open product and technical decisions from `product-spec.md`. Agents must not imp
 
 ## Confirmed delivery scope
 
+- **Decided (2026-12-15)** First launch requires completing setup using email login or local mode. Local mode has no cross-device library. App preferences support multiple selections.
+
 - **Decided:** The active MVP targets Android first (with Web as the review surface) using React Native + Expo + TypeScript (strict). iOS / IPA packaging and Xcode share-extension hooks are deferred (updated 2026-12-14).
 - **Decided:** The first MVP prioritizes capturing, organizing, and structuring saved links and related content, including categories, tags, lists, and personal notes/memories. AI trip generation and planning are deferred until the base application is complete.
 - Trip-only decisions do not block the base MVP. Decision 4 remains approved for the future planning feature; it does not require building itinerary storage or sharing logic now. Decision 11 now confirms manual organization first; metadata extraction, tools, and AI-assisted organization are later work.

@@ -13,7 +13,7 @@ export default function AuthCallbackScreen() {
   const auth = useAuth();
   useEffect(() => {
     // The in-flight native browser session exchanges its own callback exactly once.
-    if (Platform.OS !== 'web') { if (auth.session) router.replace('/settings'); return; }
+    if (Platform.OS !== 'web') { if (auth.session) router.replace('/(tabs)'); return; }
     if (started.current) return; started.current = true;
     async function complete() {
       try {
@@ -23,12 +23,12 @@ export default function AuthCallbackScreen() {
         // Remove OAuth parameters before any further navigation or rendering.
         window.history.replaceState({}, '', '/auth/callback');
         const result = await supabase.auth.exchangeCodeForSession(code, flowId ? { flowId } : undefined);
-        if (result.error || !result.data.session) throw new Error('Sign-in could not be completed. Return to Settings and try again.');
-        router.replace('/settings');
+        if (result.error || !result.data.session) throw new Error('Sign-in could not be completed. Return to Sahej and try again.');
+        router.replace('/(tabs)');
       } catch (cause) { if (Platform.OS === 'web') window.history.replaceState({}, '', '/auth/callback'); setError(cause instanceof Error ? cause.message : 'Couldn’t complete sign-in.'); }
     }
     void complete();
   }, [auth.session]);
-  const message = error || (Platform.OS !== 'web' && !auth.busy && !auth.session ? auth.error || 'Start Google sign-in from Settings to continue.' : null);
-  return <View style={{ flex: 1, backgroundColor: colors.canvas, justifyContent: 'center', padding: 24, gap: 20 }}><Text accessibilityRole={message ? 'alert' : undefined} style={[typography.body, { color: message ? colors.error : colors.text.primary }]}>{message || 'Finishing Google sign-in…'}</Text>{message && <Button label="Back to Settings" onPress={() => router.replace('/settings')} />}</View>;
+  const message = error || (Platform.OS !== 'web' && !auth.busy && !auth.session ? auth.error || 'Return to Sahej and log in with your email and password.' : null);
+  return <View style={{ flex: 1, backgroundColor: colors.canvas, justifyContent: 'center', padding: 24, gap: 20 }}><Text accessibilityRole={message ? 'alert' : undefined} style={[typography.body, { color: message ? colors.error : colors.text.primary }]}>{message || 'Finishing email login…'}</Text>{message && <Button label="Return to Sahej" onPress={() => router.replace('/(tabs)')} />}</View>;
 }

@@ -8,8 +8,8 @@ import { migrateEmojiAvatar } from './emoji-avatar-migration';
 export async function migrateDatabase(db: SqlDatabase): Promise<void> {
   await db.execAsync('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL;');
   const version = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
-  if ((version?.user_version ?? 0) > 6) throw new Error('This database requires a newer version of Sahej.');
-  if (version?.user_version === 6) return;
+  if ((version?.user_version ?? 0) > 8) throw new Error('This database requires a newer version of Sahej.');
+  if (version?.user_version === 8) return;
   await db.withTransactionAsync(async () => {
     if (!version?.user_version) await db.execAsync(`
       CREATE TABLE local_owner (id TEXT PRIMARY KEY NOT NULL);
@@ -43,7 +43,8 @@ export async function migrateDatabase(db: SqlDatabase): Promise<void> {
     if ((version?.user_version ?? 0) < 3) await migrateFolderIcons(db);
     if ((version?.user_version ?? 0) < 4) await migratePreviews(db);
     if ((version?.user_version ?? 0) < 5) await migrateAvatar(db);
-    await migrateEmojiAvatar(db);
-    await db.execAsync('PRAGMA user_version = 6;');
+    if ((version?.user_version ?? 0) < 6) await migrateEmojiAvatar(db);
+    await db.execAsync("CREATE TABLE IF NOT EXISTS device_setup (id INTEGER PRIMARY KEY CHECK(id = 1), mode TEXT NOT NULL, apps TEXT NOT NULL)");
+    await db.execAsync('CREATE TABLE IF NOT EXISTS cloud_library_owner (id INTEGER PRIMARY KEY CHECK(id = 1), account_id TEXT NOT NULL); PRAGMA user_version = 8;');
   });
 }

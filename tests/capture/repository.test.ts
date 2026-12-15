@@ -61,7 +61,7 @@ test('LIST: version-two upgrade preserves folders, items, and consent while addi
   expect((await repo.getLinks())[0].id).toBe(link.id);
   expect(await repo.getPermission('offline-capture', 'manual')).toBe('granted');
   await migrateDatabase(db);
-  expect(await db.getFirstAsync('PRAGMA user_version')).toEqual({ user_version: 6 });
+  expect(await db.getFirstAsync('PRAGMA user_version')).toEqual({ user_version: 8 });
 });
 
 test('LIST: folder rename/icon persist and invalid, duplicate, or missing edits preserve existing values', async () => {
@@ -301,7 +301,7 @@ test('CAP: version-three upgrade preserves existing saves and adds an empty prev
   await repo.setPermission('offline-capture','manual','granted'); const link = await repo.saveLink('https://example.com/keep','manual');
   await db.execAsync('DROP TABLE link_previews; PRAGMA user_version = 3;');
   await migrateDatabase(db); expect(await repo.getPreviews()).toEqual([]); expect((await repo.getLinks())[0].id).toBe(link.id);
-  expect(await db.getFirstAsync('PRAGMA user_version')).toEqual({ user_version: 6 });
+  expect(await db.getFirstAsync('PRAGMA user_version')).toEqual({ user_version: 8 });
 });
 
 test('PERSONAL: version-four avatar upgrade preserves sources and name edits preserve the local picture', async () => {
@@ -357,4 +357,14 @@ test('PERSONAL: all export formats preserve link organization and exclude privat
   const tables = await exported.getAllAsync<{ name: string }>("SELECT name FROM sqlite_master WHERE type='table'");
   expect(tables.map(row => row.name).sort()).toEqual(['export_info', 'folder_links', 'folders', 'link_tags', 'links']);
   expect((await repo.getNotes())[0].body).toBe('NEVER_EXPORT_ME');
+});
+
+test('PERSONAL: automatic uploads bind an existing library to its first account', async () => {
+  const db = database();
+  await migrateDatabase(db);
+  const repo = createRepository(db);
+  await repo.createFolder('Weekend');
+  expect((await repo.cloudLibrary('first')).folders[0].name).toBe('Weekend');
+  await expect(repo.cloudLibrary('second')).rejects.toThrow('another account');
+  expect((await repo.cloudLibrary('first')).folders).toHaveLength(1);
 });

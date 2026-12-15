@@ -16,6 +16,9 @@ import { LibraryProvider } from '../features/capture/LibraryProvider';
 import { Button } from '../components/Button';
 import { AuthProvider } from '../features/auth/AuthProvider';
 
+import { LibraryUpload } from '../features/auth/LibraryUpload';
+import { SetupGate } from '../features/onboarding/SetupGate';
+
 export default function RootLayout() {
   const [databaseError, setDatabaseError] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -36,13 +39,13 @@ export default function RootLayout() {
           <Text accessibilityRole="alert" style={[typography.body, { color: colors.text.primary }]}>{"Couldn't open local storage. Your saved data has not been deleted."}</Text>
           <Button label="Try again" onPress={() => { setDatabaseError(false); setAttempt(value => value + 1); }} />
         </View> : <SQLiteProvider key={attempt} databaseName="sahej.db" onInit={migrateDatabase} onError={() => setDatabaseError(true)}>
-          <LibraryProvider><AuthProvider>
+          <LibraryProvider><AuthProvider><LibraryUpload /><SetupGate>
             <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.canvas } }}>
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="handle-share" />
               <Stack.Screen name="onboarding" />
             </Stack>
-          </AuthProvider></LibraryProvider>
+          </SetupGate></AuthProvider></LibraryProvider>
         </SQLiteProvider>}
       </View>
     </View>

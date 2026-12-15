@@ -48,3 +48,5 @@ ios/Pods/
 # Operating-system metadata
 .DS_Store
 Thumbs.db
+
+supabase/.temp/

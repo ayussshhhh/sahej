@@ -1,5 +1,10 @@
 # Sahej Devlog
 
+## 2026-12-15 — Private cloud library
+
+Verified the Sahej project, deployed its 11-table private library migration, regenerated the linked PostgreSQL types, and verified public Auth settings. Google provider was disabled. Signed-in sessions now trigger automatic uploads from SQLite and retry failed writes. Cloud downloads, deletion propagation and account switching between separate local libraries remain future work.
+
+
 Single dated log of engineering notes, prototype scopes, verification status, and open product questions.
 
 ---

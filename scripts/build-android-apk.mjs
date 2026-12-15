@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
+import { parseEnv } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { verifyAndroidSources } from './verify-android-bundle.mjs';
 
@@ -12,6 +13,13 @@ const androidHome = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT || 
 if (!javaHome || !existsSync(androidHome)) throw new Error('Set JAVA_HOME and ANDROID_HOME to an installed JDK and Android SDK.');
 const build = mkdtempSync(join(tmpdir(), 'sahej-android-apk-'));
 const env = { ...process.env, JAVA_HOME: javaHome, ANDROID_HOME: androidHome, EXPO_NO_DOTENV: '1', CI: '1' };
+for (const file of ['.env.local', '.env']) {
+  if (!existsSync(join(root, file))) continue;
+  const config = parseEnv(readFileSync(join(root, file), 'utf8'));
+  for (const key of ['EXPO_PUBLIC_SUPABASE_URL', 'EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY', 'EXPO_PUBLIC_SUPABASE_ANON_KEY']) {
+    if (!env[key] && config[key]) env[key] = config[key];
+  }
+}
 function command(file, args, cwd = build) {
   return new Promise((resolveCommand, reject) => {
     const child = spawn(file, args, { cwd, env, stdio: 'inherit' });
