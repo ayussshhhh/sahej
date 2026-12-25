@@ -31,7 +31,7 @@ export function OnboardingPreview({ onClose, fullScreen = false, onFinish }: { o
   const Container = fullScreen ? OnboardingPage : Sheet;
   return <Container title="Onboarding preview" onClose={onClose}>
     <Text style={[typography.metadata, { color: colors.text.muted }]}>{onFinish ? 'Set up Sahej' : 'Preview only'} · {onFinish && step === 5 ? 5 : step + 1} of {onFinish ? 5 : STEPS.length}</Text>
-    <Image source={require('../../icons/1_master_stores/sahej-icon-1024x1024-transparent-squircle.png')} accessibilityLabel="Sahej logo" style={{ width: step === 0 ? 152 : 74, height: step === 0 ? 152 : 74, alignSelf: 'center', marginVertical: 12, borderRadius: 22 }} />
+    <Image source={require('../../icons/brand/masters/icon-squircle.png')} accessibilityLabel="Sahej logo" style={{ width: step === 0 ? 152 : 74, height: step === 0 ? 152 : 74, alignSelf: 'center', marginVertical: 12, borderRadius: 22 }} />
     <Text accessibilityRole="header" style={[typography.screenHeading, { color: colors.text.primary }]}>{STEPS[step]}</Text>
     {step === 0 && <Text style={[typography.body, { color: colors.text.muted }]}>A home for the links, places and little things you want to come back to.</Text>}
     {step === 1 && <Field label="Your name" value={name} onChangeText={setName} autoCapitalize="words" maxLength={80} placeholder="First name or nickname" />}

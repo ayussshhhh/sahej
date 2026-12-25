@@ -1,91 +1,117 @@
+<div align="center">
+
+<img src="icons/brand/masters/icon-squircle.png" alt="Sahej" width="112" />
+
 # Sahej
 
-> **सहेजना** (*sahejna*) — *gathering and keeping things safely with care.*
+### **सहेजना** *(sahejna)* — *gathering and keeping things safely with care.*
 
-Sahej is an offline-first personal knowledge library built with React Native, Expo, and TypeScript. Save links anywhere—even without a connection—organize them with categories, lowercase tags, cross-category folders, and private notes, and keep explicit control over what ever reaches the network or AI.
+A calm, offline-first personal library for saving links, places, ideas, and private notes from anywhere—without losing why you saved them.
+
+<p>
+  <img src="https://img.shields.io/badge/Platform-Android%20%26%20Web-163C36?style=for-the-badge" alt="Android and Web" />
+  <img src="https://img.shields.io/badge/Storage-Offline--First%20SQLite-5B3FD9?style=for-the-badge" alt="Offline-First SQLite" />
+  <img src="https://img.shields.io/badge/Privacy-Explicit%20Consent-202020?style=for-the-badge" alt="Explicit Consent" />
+  <img src="https://img.shields.io/badge/Release-v0.1.1-343434?style=for-the-badge" alt="Release v0.1.1" />
+</p>
+
+<p>
+  <a href="https://github.com/ayussshhhh/sahej/releases/tag/v0.1.0-android-test"><strong>Android Preview APK</strong></a>
+  &nbsp;·&nbsp;
+  <a href="docs/product-spec.md"><strong>Product Vision</strong></a>
+  &nbsp;·&nbsp;
+  <a href="docs/design-system.md"><strong>Design System</strong></a>
+  &nbsp;·&nbsp;
+  <a href="DEVLOG.md"><strong>Devlog</strong></a>
+</p>
+
+</div>
+
+---
 
 ## Why Sahej?
 
-Most useful things we find online end up scattered across half a dozen apps. Sorting links into Instagram Saved folders works for a couple of weeks before turning into an unsearchable pile, and maintaining personal Google Sheets becomes tedious fast.
+Most useful things we come across online end up scattered across half a dozen places:
 
-**Sahej** replaces those workarounds with one calm, local-first home: a place where links (and later screenshots and media from any app) live together with enough personal context—category, tags, folders, and private notes—to actually find them when you need them.
+- **Instagram Saved folders** start neatly, then turn into an unsearchable pile within weeks.
+- **Google Sheets** work for a while, until maintaining rows and columns feels like a chore.
+- **Browser tabs, chats, and screenshots** hold great recommendations, but strip away the context of *why* you saved them.
 
----
+**Sahej** is built to replace those workarounds with one quiet, intentional space. Whether it's a café link, an article, a reel, a film, or a personal thought—everything lands in one place with just enough structure (**a category, tags, folders, and a private note**) so you can actually find and use it later.
 
-## Current MVP Status
-
-**Active platforms:** Android (with standalone local APK builds & Android `text/plain` share receipt) and Web (local UI review).  
-**Deferred:** iOS / IPA packaging and Xcode Share Extension setup are intentionally removed/deferred for a clean separate restart later.
-
-### What works today
-- **Offline-first link capture (`Home`):** Save HTTP(S) URLs directly into local SQLite (`expo-sqlite`, v6 migrations) without waiting on network requests or AI, with duplicate URL detection inside the save transaction.
-- **Granular consent scopes:** Separate local permission records for `offline-capture`, `online-capture`, `online-processing`, `ai-processing`, `sharing`, `note-capture`, and foreground device location.
-- **Manual organization & platform filters:** Searchable single-select dropdown with 48 curated `Content` and `Places` categories (`features/capture/categories.ts`), legacy custom category preservation, normalized comma-separated lowercase tags, offline URL-host detection, and confirmed deletion.
-- **Custom folders & private notes:** Flat cross-category collections with custom icons, rename, inline folder creation while editing a link, atomic folder deletion (retaining items by default, with opt-in permanent deletion), and standalone local private notes.
-- **Five-tab dark UI (`Home`, `Plan`, `Map`, `Social`, `Profile`):** Responsive adaptive grid, compact floating navigation pill, `Bitcount Grid Double` / `Bitcount Grid Single` typography, left navigation drawer, `/settings`, and a replayable `/onboarding` UI preview.
-- **Local profile media & link-only exports:** Upload/crop a local profile picture or pick an emoji/background avatar stored only on-device; export links and organization as JSON, CSV, HTML bookmarks, or a sanitized link-only SQLite database (notes, avatars, consent, and tokens excluded).
-- **Offline globe (`Map`):** Locally bundled Natural Earth outlines rendered with `d3-geo` spherical clipping, drag/zoom/reset controls, optional one-shot foreground **Locate me** (`expo-location`, held in memory only), and local saved-place search.
-- **Prepared backend & optional previews:** Supabase email/password auth client, owner-scoped PostgreSQL RLS migration (`supabase/migrations/`), and a consent-gated `link-preview` Edge Function (oEmbed for Spotify/YouTube/Vimeo/SoundCloud + Open Graph for allowlisted hosts) cached locally in SQLite v4. Live Supabase deployment, cloud sync, and AI planning remain next steps ([docs/decisions.md](docs/decisions.md)).
+> *Visual previews and screenshots of the five-tab dark interface are being added as the UI settles.*
 
 ---
 
-## Tech Stack
+## What You Can Do
 
-- **App:** React Native, Expo, Expo Router, TypeScript (strict), NativeWind
-- **Local persistence & device APIs:** `expo-sqlite`, `expo-sharing`, `expo-location`, `expo-image-picker`, `expo-image-manipulator`, `expo-secure-store`, `d3-geo`
-- **Backend (prepared):** `@supabase/supabase-js`, Supabase Postgres + RLS + Edge Functions, `@electric-sql/pglite` (migration/RLS tests)
-- **Tests:** Jest + Node's built-in SQLite (`node:sqlite`, Node 22.13+ required)
-
----
-
-## Getting Started
-
-```bash
-npm install
-```
-
-### Run locally (Web review)
-
-```bash
-npm run web
-```
-
-Preview the standalone onboarding flow on a separate origin/port (`http://localhost:8082/onboarding`):
-
-```bash
-npm run web:onboarding
-```
-
-### Android development & standalone test APK
-
-Share-intent testing requires a custom binary rather than Expo Go:
-
-```bash
-npx expo run:android --device
-# or build a standalone sideloadable test APK (requires JDK 17/21 + Android SDK):
-npm run build:android:apk
-```
-
-See [docs/android-apk-build.md](docs/android-apk-build.md) for APK build isolation, signing, and device checklist details.
-
-### Verification scripts
-
-```bash
-npm run typecheck
-npm run lint
-npm test
-npm run test:backend
-npm run types:backend
-```
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>📥 Save Anywhere, Even Offline</h3>
+      <p>Capture links directly from your browser or Android Share menu. Saves write straight to your device first—never waiting on a connection or AI.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🗂️ Organize Without Friction</h3>
+      <p>Sort items with 48 curated <strong>Content</strong> and <strong>Places</strong> categories, lowercase tags, and flat folders that span across categories—or leave things <em>Unresolved</em> for later.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🔒 Private Notes &amp; Memories</h3>
+      <p>Attach personal thoughts or keep standalone private notes alongside your saves. Personal notes stay private by default and are never auto-shared.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🌍 Five Calm Spaces</h3>
+      <p>Navigate with a floating dark pill across <strong>Home</strong>, <strong>Plan</strong>, <strong>Map</strong> (an interactive offline globe), <strong>Social</strong>, and your customizable <strong>Profile</strong>.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🛡️ Granular Consent Control</h3>
+      <p>Saving locally never silently triggers web scraping, AI, or sharing. Online previews, location, and cloud backup each ask for separate permission.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>📦 Your Data Stays Portable</h3>
+      <p>Use Sahej completely offline or back up via email login. Export your link library anytime as JSON, CSV, HTML bookmarks, or portable SQLite.</p>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Project Docs
+## How Your Library Is Structured
 
-- [DEVLOG.md](DEVLOG.md) — Dated engineering log, verification status, and open integration questions
-- [docs/product-spec.md](docs/product-spec.md) — Functional specification and acceptance criteria
-- [docs/decisions.md](docs/decisions.md) — Architectural decisions and open scope items
-- [docs/design-system.md](docs/design-system.md) — Dark UI tokens, typography, and component rules
-- [docs/android-apk-build.md](docs/android-apk-build.md) — Standalone local Android test APK build guide
-- [supabase/README.md](supabase/README.md) — Supabase setup, email login, migrations, and Edge Function notes
-- [AGENTS.md](AGENTS.md) & [CLAUDE.md](CLAUDE.md) — Repository guardrails and coding conventions
+Sahej is designed around a simple local-first model so your saved thoughts stay clean, fast, and independent from any single app or service:
+
+```mermaid
+flowchart LR
+    S["🔗 Saved Link"] --> C["🏷️ Category (1 per item)"]
+    S --> T["# Tags (flexible labels)"]
+    S --> F["📁 Folders (cross-category)"]
+    S -.-> N["🔒 Private Note (stays separate)"]
+    P["🛡️ Consent Scopes"] --> S
+    P --> N
+```
+
+| Layer | What it holds | Why it's kept separate |
+| --- | --- | --- |
+| **Saved Links** | URL, optional title, source platform, capture date | Saved raw on-device first so nothing is lost if you're offline. |
+| **Categories & Tags** | One curated category + normalized `#tags` | Lets you browse by broad topic (`Places`, `Movies`, `Recipes`) or specific vibe. |
+| **Folders** | Named collections with custom icons | Groups links and notes across *any* category (e.g., *"Goa Trip"* or *"Weekend Reads"*). |
+| **Notes & Permissions** | Private notes + per-action consent records | Ensures personal context and network/AI actions stay strictly under your control. |
+
+---
+
+## Where It's Heading
+
+- **Rich Capture:** Expanding beyond links to screenshots, images, and shared media from any app.
+- **Smart Previews:** Opt-in, fetch-once thumbnails and summaries cached locally on-device.
+- **Cross-Device Sync:** Seamless two-way sync alongside local-first offline reliability.
+- **Thoughtful Planning:** Private-by-default trip and project planning built from the places and links you've already saved.
+
+---
+
+<div align="center">
+  <sub>Built with care around offline-first principles · <a href="docs/decisions.md">Product Decisions</a> · <a href="DEVLOG.md">Latest Progress</a></sub>
+</div>
