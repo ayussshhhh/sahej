@@ -63,7 +63,7 @@ const archive = spawnSync('/usr/bin/unzip', ['-Z1', apk], { encoding: 'utf8' });
 if (archive.status !== 0 || !archive.stdout.split('\n').includes('assets/index.android.bundle')) throw new Error('The APK is missing its embedded JavaScript bundle.');
 const version = JSON.parse(readFileSync(join(root, 'app.json'), 'utf8')).expo.version;
 const outputDir = join(root, 'apks', 'sahej'); mkdirSync(outputDir, { recursive: true });
-const filename = `Sahej-${version}-${new Date().toISOString().replace(/[:.]/g, '-')}-android-test.apk`;
+const filename = `Sahej-v${version}-${new Date().toISOString().slice(0, 10)}.apk`;
 const output = join(outputDir, filename); cpSync(apk, output);
 const sha256 = createHash('sha256').update(readFileSync(output)).digest('hex');
 writeFileSync(`${output}.json`, JSON.stringify({ filename, sha256, bytes: statSync(output).size, sourceSha256: hash.digest('hex'), buildWorkspace: build, buildType: 'release', signing: 'Expo development test key; not a production signing identity', architectures: ['arm64-v8a', 'armeabi-v7a'], embeddedJavaScript: true, createdAt: new Date().toISOString() }, null, 2) + '\n');

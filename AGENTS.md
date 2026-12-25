@@ -75,7 +75,8 @@ Never exhaust the 5-hour token limit mid-task — always reserve buffer for smal
 ## 8. Commit, Comment & Devlog Style
 
 - Write like a solo builder, not an AI status report — plain, short, and natural.
-- **Commit messages:** One concise line (e.g., `feat: add email login`, `fix: adjust launcher icon padding`). No multi-paragraph AI summaries or lists of internal test counts.
+- **Commit messages:** One plain, human-sounding line (e.g., `Add email login`, `Adjust launcher icon padding`). Avoid `chore(meta):`-style prefixes, multi-paragraph AI summaries, or internal test counts.
+- **Commit frequency:** Keep `main` tidy—aim for at most 1–2 clean commits per day rather than noisy micro-commits.
 - **Code comments:** Explain *why* only when non-obvious; never narrate what the code does.
 - **`DEVLOG.md` notes:** 1–3 short plain-English bullets per update (what changed for the user + what's next). Avoid internal file paths, hash strings, or robotic jargon.
 - **Pushing to GitHub:** Only commit and push when explicitly asked; keep `main` clean and free of local-only artifacts.

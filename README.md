@@ -4,19 +4,19 @@
 
 # Sahej
 
-### **सहेजना** *(sahejna)* — *gathering and keeping things safely with care.*
+### Kept with care · *सहेजना*
 
-A calm, offline-first personal library for saving links, places, ideas, and private notes from anywhere—without losing why you saved them.
+A calm personal library for saving links, places, ideas, and private notes—keep everything completely offline on your device, or optionally back it up to the cloud.
 
 <p>
   <img src="https://img.shields.io/badge/Platform-Android%20%26%20Web-163C36?style=for-the-badge" alt="Android and Web" />
-  <img src="https://img.shields.io/badge/Storage-Offline--First%20SQLite-5B3FD9?style=for-the-badge" alt="Offline-First SQLite" />
+  <img src="https://img.shields.io/badge/Storage-Offline%20or%20Cloud-5B3FD9?style=for-the-badge" alt="Offline or Cloud" />
   <img src="https://img.shields.io/badge/Privacy-Explicit%20Consent-202020?style=for-the-badge" alt="Explicit Consent" />
-  <img src="https://img.shields.io/badge/Release-v0.1.1-343434?style=for-the-badge" alt="Release v0.1.1" />
+  <img src="https://img.shields.io/badge/MVP-v0.1.1-343434?style=for-the-badge" alt="MVP v0.1.1" />
 </p>
 
 <p>
-  <a href="https://github.com/ayussshhhh/sahej/releases/tag/v0.1.0-android-test"><strong>Android Preview APK</strong></a>
+  <a href="https://github.com/ayussshhhh/sahej/releases/latest"><strong>Download Android App (MVP)</strong></a>
   &nbsp;·&nbsp;
   <a href="docs/product-spec.md"><strong>Product Vision</strong></a>
   &nbsp;·&nbsp;
